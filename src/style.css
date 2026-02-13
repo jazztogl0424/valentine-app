@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Pacifico&display=swap');
+
+:root {
+  --primary-red: #ff4d6d;
+  --secondary-red: #c9184a;
+  --soft-pink: #ffb3c1;
+  --white: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.2);
+  --glass-border: rgba(255, 255, 255, 0.3);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: url('/background.png') no-repeat center center fixed;
+  background-size: cover;
+  font-family: 'Outfit', sans-serif;
+  overflow: hidden;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 3rem;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+  text-align: center;
+  max-width: 500px;
+  width: 90%;
+  transition: all 0.5s ease;
+  z-index: 10;
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  color: var(--secondary-red);
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  position: relative;
+  height: 60px;
+}
+
+button {
+  padding: 12px 30px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  font-family: 'Outfit', sans-serif;
+}
+
+#yesBtn {
+  background-color: #4cd137; /* Green as requested */
+  color: white;
+  box-shadow: 0 4px 15px rgba(76, 209, 55, 0.4);
+}
+
+#yesBtn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(76, 209, 55, 0.6);
+}
+
+#noBtn {
+  background-color: #ff4d6d; /* Red as requested */
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+  z-index: 100;
+  transition: left 0.3s ease, top 0.3s ease, transform 0.2s ease;
+}
+
+.warning-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  animation: fadeIn 0.3s ease;
+}
+
+.warning-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 400px;
+}
+
+.warning-content img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.warning-content h2 {
+  color: var(--secondary-red);
+  margin-bottom: 1rem;
+}
+
+.warning-content button {
+  background: var(--primary-red);
+  color: white;
+}
+
+.celebration {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+  display: none;
+}
+
+.heart {
+  position: absolute;
+  color: var(--primary-red);
+  font-size: 2rem;
+  animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#celebration-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+  text-align: center;
+}
+
+#celebration-overlay img {
+  max-width: 80%;
+  border-radius: 20px;
+  margin-bottom: 2rem;
+}
+
+#celebration-overlay h2 {
+  font-family: 'Pacifico', cursive;
+  font-size: 3rem;
+  color: var(--secondary-red);
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .container {
+    padding: 2rem 1.5rem;
+    width: 85%;
+  }
+
+  .buttons {
+    gap: 1.5rem;
+    flex-direction: column;
+    height: auto;
+    align-items: center;
+  }
+
+  button {
+    padding: 10px 25px;
+    font-size: 1.1rem;
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .warning-content {
+    padding: 1.5rem;
+    width: 85%;
+  }
+
+  #celebration-overlay h2 {
+    font-size: 2rem;
+  }
+}
